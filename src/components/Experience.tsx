@@ -8,7 +8,7 @@ import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
 import { styles } from "../styles";
 import { experiences } from "../constants";
-import useIsMobile from "../hooks/useIsMobile";
+import useExperienceLayout from "../hooks/useExperienceLayout";
 import RobotCanvas from "./canvas/Robot";
 
 interface ExperienceCardProps {
@@ -20,12 +20,21 @@ interface ExperienceCardProps {
     date: string;
     points: string[];
   };
+  compact?: boolean;
 }
 
-const ExperienceCard = ({ experience }: ExperienceCardProps) => {
+const ExperienceCard = ({ experience, compact = false }: ExperienceCardProps) => {
+  const visiblePoints = compact
+    ? experience.points.slice(0, 2)
+    : experience.points;
+
   return (
     <VerticalTimelineElement
-      contentStyle={{ background: "#00142e", color: "#fff" }}
+      contentStyle={{
+        background: "#00142e",
+        color: "#fff",
+        ...(compact && { padding: "0.85rem 1rem" }),
+      }}
       contentArrowStyle={{ borderRight: "7px solid  #00142e" }}
       date={experience.date}
       iconStyle={{ background: experience.iconBg }}
@@ -40,19 +49,33 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
       }
     >
       <div>
-        <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
+        <h3
+          className={`text-white font-bold ${
+            compact ? "text-[18px]" : "text-[24px]"
+          }`}
+        >
+          {experience.title}
+        </h3>
         <p
-          className="text-secondary text-[16px] font-semibold"
+          className={`text-secondary font-semibold ${
+            compact ? "text-[13px]" : "text-[16px]"
+          }`}
           style={{ margin: 0 }}
         >
           {experience.company_name}
         </p>
       </div>
-      <ul className="mt-5 list-disc ml-5 space-y-2">
-        {experience.points.map((point, index) => (
+      <ul
+        className={`list-disc ml-5 ${
+          compact ? "mt-3 space-y-1" : "mt-5 space-y-2"
+        }`}
+      >
+        {visiblePoints.map((point, index) => (
           <li
             key={index}
-            className="text-white-100 text-[14px] pl-1 tracking-wider"
+            className={`text-white-100 pl-1 tracking-wider ${
+              compact ? "text-[12px] leading-[18px]" : "text-[14px]"
+            }`}
           >
             {point}
           </li>
@@ -63,7 +86,8 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
 };
 
 const Experience = () => {
-  const isMobile = useIsMobile();
+  const { layout, isCompact, showRobot } = useExperienceLayout();
+
   return (
     <>
       <motion.div variants={textVariant(0)}>
@@ -71,14 +95,22 @@ const Experience = () => {
         <p className={styles.sectionHeadText}>Work Experience.</p>
       </motion.div>
 
-      <div className="mt-20 flex flex-col">
-        <VerticalTimeline animate={isMobile ? false : true}>
+      <div
+        className={`mt-20 flex flex-col ${
+          layout === "tablet" ? "experience-timeline--compact max-w-[80%]" : ""
+        }`}
+      >
+        <VerticalTimeline animate={layout === "desktop"}>
           {experiences.map((experience, index) => (
-            <ExperienceCard key={index} experience={experience} />
+            <ExperienceCard
+              key={index}
+              experience={experience}
+              compact={isCompact}
+            />
           ))}
         </VerticalTimeline>
       </div>
-      {!isMobile && <RobotCanvas />}
+      {showRobot && <RobotCanvas layout={layout} />}
     </>
   );
 };

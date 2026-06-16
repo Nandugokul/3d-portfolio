@@ -9,9 +9,14 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import CanvasLoader from "../Loader";
 import gsap from "gsap";
+import {
+  type ExperienceLayout,
+} from "../../hooks/useExperienceLayout";
 
 const GAP_FROM_LINE_PX = 80;
-const ROBOT_SCALE = 1.5;
+const ROBOT_SCALE_DESKTOP = 1.5;
+const ROBOT_SCALE_TABLET = 0.85;
+const TABLET_ROBOT_LANE_RATIO = 0.9;
 
 const worldToScreenPx = (
   worldUnits: number,
@@ -77,7 +82,12 @@ const getVacantScreenX = (
   element: Element,
   centerLineX: number,
   robotHalfWidthPx: number,
+  isOneColumn: boolean,
 ) => {
+  if (isOneColumn) {
+    return window.innerWidth * TABLET_ROBOT_LANE_RATIO;
+  }
+
   const content = element.querySelector(".vertical-timeline-element-content");
   const gap = GAP_FROM_LINE_PX + robotHalfWidthPx;
 
@@ -123,7 +133,13 @@ const getActiveCardIndex = (elements: Element[]) => {
   return closestIndex;
 };
 
-const Robot = ({ setZIndex }: { setZIndex: (zIndex: string) => void }) => {
+const Robot = ({
+  setZIndex,
+  layout,
+}: {
+  setZIndex: (zIndex: string) => void;
+  layout: ExperienceLayout;
+}) => {
   const group = useRef<THREE.Group>(null);
   const posTween = useRef<gsap.core.Tween | null>(null);
   const rotTween = useRef<gsap.core.Tween | null>(null);
@@ -131,6 +147,9 @@ const Robot = ({ setZIndex }: { setZIndex: (zIndex: string) => void }) => {
   const { gl, camera } = useThree();
   const { scene: robot, animations } = useGLTF("./robot.glb");
   const { actions, names } = useAnimations(animations, group);
+
+  const isOneColumn = layout === "tablet";
+  const robotScale = isOneColumn ? ROBOT_SCALE_TABLET : ROBOT_SCALE_DESKTOP;
 
   useEffect(() => {
     actions[names[0]]?.reset().fadeIn(0.5).play();
@@ -174,6 +193,7 @@ const Robot = ({ setZIndex }: { setZIndex: (zIndex: string) => void }) => {
         activeElement,
         centerLineX,
         robotHalfWidthPx,
+        isOneColumn,
       );
       const screenY = activeRect.top + activeRect.height / 2;
 
@@ -184,7 +204,11 @@ const Robot = ({ setZIndex }: { setZIndex: (zIndex: string) => void }) => {
         perspectiveCamera,
       );
 
-      const targetRotY = screenX > centerLineX ? -Math.PI / 2.5 : Math.PI / 2.5;
+      const targetRotY = isOneColumn
+        ? -Math.PI / 2.5
+        : screenX > centerLineX
+          ? -Math.PI / 2.5
+          : Math.PI / 2.5;
 
       setZIndex("z-10");
 
@@ -218,16 +242,16 @@ const Robot = ({ setZIndex }: { setZIndex: (zIndex: string) => void }) => {
       posTween.current?.kill();
       rotTween.current?.kill();
     };
-  }, [setZIndex, gl, camera]);
+  }, [setZIndex, gl, camera, isOneColumn]);
 
   return (
     <group ref={group}>
-      <primitive object={robot} scale={ROBOT_SCALE} />
+      <primitive object={robot} scale={robotScale} />
     </group>
   );
 };
 
-const RobotCanvas = () => {
+const RobotCanvas = ({ layout }: { layout: ExperienceLayout }) => {
   const [zIndex, setZIndex] = useState("z-10");
 
   return (
@@ -240,11 +264,11 @@ const RobotCanvas = () => {
         dpr={[1, 2]}
         camera={{ position: [0, 0, 10], fov: 25 }}
         gl={{ preserveDrawingBuffer: true, alpha: true }}
-        style={{ background: "transparent" }}
+        style={{ background: "transparent", pointerEvents: "none" }}
       >
         <Suspense fallback={<CanvasLoader />}>
           <Environment preset="city" />
-          <Robot setZIndex={setZIndex} />
+          <Robot setZIndex={setZIndex} layout={layout} />
         </Suspense>
 
         <Preload all />

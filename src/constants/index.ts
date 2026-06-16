@@ -22,8 +22,14 @@ import {
 export const about = {
   name: "Nandugokul",
   role: "I build performant, accessible web apps with React, TypeScript & Next.js",
-  overview:
-    "Frontend Engineer with 3+ years building production-ready, performant web applications. I take full ownership of feature delivery — from translating UI/UX designs into accessible, mobile-first code to integrating with back-end APIs with proper error handling. I've shipped work that moves real metrics: a 43% lift in lead conversions, a Next.js platform migration, and a live 3D digital twin built from the ground up.",
+  overview: `Frontend Engineer with 3+ years building fast,
+   production-ready web applications across startups and scale-ups.
+    My core stack is React,
+     TypeScript, and Next.js, with a genuine edge in Three.js
+      and WebGL for immersive interfaces. I'm comfortable owning
+      the frontend end-to-end: architecture, performance budgets,
+       SEO, and delivery. I work well in small teams where the
+       frontend matters.`,
 };
 
 export const socialLinks = [
@@ -38,10 +44,6 @@ export const socialLinks = [
   {
     name: "Email",
     link: "mailto:nandugokul.work@gmail.com",
-  },
-  {
-    name: "Portfolio",
-    link: "https://portfolio-nandugokul-k-nsprojects.vercel.app/",
   },
 ];
 

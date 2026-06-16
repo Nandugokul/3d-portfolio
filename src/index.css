@@ -19,6 +19,20 @@
   display: block;
 }
 
+@media (min-width: 640px) and (max-width: 1169px) {
+  .experience-timeline--compact .vertical-timeline-element {
+    margin: 1.25em 0;
+  }
+
+  .experience-timeline--compact .vertical-timeline-element-content {
+    font-size: 0.9rem;
+  }
+
+  .experience-timeline--compact .vertical-timeline-element-date {
+    font-size: 0.75rem !important;
+  }
+}
+
 .menu-gradient {
   background: #021022; /* fallback for old browsers */
   background: -webkit-linear-gradient(
