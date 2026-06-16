@@ -25,9 +25,10 @@ import expressjs from "./tech/expressjs.png";
 import nextjs from "./tech/nextjs.png";
 import firebase from "./tech/firebase.png";
 
-import tbh from "./company/tbh.svg";
-import outlogics from "./company/outlogics.png";
 import arkellis from "./company/arkellis.png";
+import makeo from "./company/makeo.svg";
+import probeplus from "./company/probeplus.svg";
+import wipro from "./company/wipro.svg";
 
 export {
   logo,
@@ -55,7 +56,8 @@ export {
   expressjs,
   nextjs,
   firebase,
-  tbh,
-  outlogics,
   arkellis,
+  makeo,
+  probeplus,
+  wipro,
 };

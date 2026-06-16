@@ -23,12 +23,12 @@ const Navbar = () => {
         >
           <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
           <p className="text-white text-[18px] font-bold cursor-pointer">
-            Sreehari M S
+            Nandugokul K N
           </p>
         </Link>
         <div className="flex items-center gap-10">
           <a
-            href={"sreehari_ms_resume.pdf"}
+            href={"nandugokul_resume.pdf"}
             target="_blank"
             className="text-accent font-poppins text-[18px] font-bold  cursor-pointer"
           >

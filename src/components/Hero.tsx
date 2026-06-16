@@ -1,4 +1,4 @@
-import { about } from "../constants";
+import { about, socialLinks } from "../constants";
 import { styles } from "../styles";
 import ComputersCanvas from "./canvas/Computers";
 import { motion } from "framer-motion";
@@ -20,6 +20,19 @@ const Hero = () => {
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
             {about.role}
           </p>
+          <div className="mt-6 flex flex-wrap gap-4">
+            {socialLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-secondary hover:text-accent text-[14px] font-medium transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <ComputersCanvas />

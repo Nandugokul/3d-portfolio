@@ -40,9 +40,9 @@ const Contact = () => {
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
           from_name: form.name,
-          to_name: "Sreehari",
+          to_name: "Nandugokul",
           from_email: form.email,
-          to_email: "iamsreeharims@gmail.com",
+          to_email: "nandugokul.work@gmail.com",
           message: form.message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
